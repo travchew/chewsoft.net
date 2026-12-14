@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>ID</title>
+	<style>
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+		body {
+			font-family: Helvetica, Arial, sans-serif;
+			background: #fff;
+			color: #000;
+		}
+		.topbar {
+			height: 40px;
+			padding-top: env(safe-area-inset-top);
+			background: #450d73;
+		}
+		.card {
+			width: 88%;
+			margin: 0 auto 32px;
+			padding: 4px 0 10px;
+			background: #fff;
+			box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.45);
+			text-align: center;
+		}
+		.clock {
+			font-family: "Courier New", monospace;
+			font-weight: 700;
+			font-size: 30px;
+			letter-spacing: 4px;
+			color: #450d73;
+		}
+		.photo {
+			width: 38%;
+			aspect-ratio: 151 / 201;
+			margin: 12px auto 16px;
+			background: #b5b5b5;
+		}
+		.line { font-size: 19px; line-height: 1.75; }
+		.valid { font-size: 19px; line-height: 1.75; color: #2e7d3a; }
+		.code {
+			width: 70%;
+			aspect-ratio: 1;
+			margin: 12px auto 0;
+			background: #98accd;
+		}
+	</style>
+</head>
+<body>
+	<div class="topbar"></div>
+	<div class="card">
+		<div class="clock" id="clock"></div>
+		<div class="photo"></div>
+		<div class="line">First Last</div>
+		<div class="line">Affiliation: STUDENT</div>
+		<div class="line">abc1234</div>
+		<div class="valid">valid until: 2026-01-01 00:00:00</div>
+		<div class="code"></div>
+	</div>
+	<script>
+		const clock = document.getElementById("clock");
+		function tick() {
+			clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+		}
+		tick();
+		setInterval(tick, 1000);
+	</script>
+</body>
+</html>

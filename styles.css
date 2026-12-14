@@ -4,8 +4,8 @@ body {
   padding: 0 1rem;
   font-family: system-ui, sans-serif;
   line-height: 1.25;
-  color: #111;
-  background: rgb(247, 247, 247);
+  color: #2d13b2;
+  background: #cecece;
 }
 
 @font-face {
@@ -62,7 +62,7 @@ h1 a {
 
 hr {
   border: none;
-  border-top: 1px solid #ccc;
+  border-top: 1px solid #ea3323;
   margin: 0rem 0;
 }
 
