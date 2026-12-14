@@ -1,27 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>ID</title>
 	<style>
-		* { box-sizing: border-box; margin: 0; padding: 0; }
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
 		body {
 			font-family: Helvetica, Arial, sans-serif;
 			background: #fff;
 			color: #000;
 		}
+
 		.topbar {
-			height: 40px;
 			padding-top: env(safe-area-inset-top);
-			position: relative;
 		}
+
 		.topbar img {
-			position: absolute;
-			inset: 0;
+			display: block;
 			width: 100%;
 			height: auto;
 		}
+
 		.card {
 			width: 88%;
 			margin: 0 auto 32px;
@@ -30,21 +36,40 @@
 			box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.45);
 			text-align: center;
 		}
+
+		@font-face {
+			font-family: "PillMatrix";
+			src: url("PillMatrix-Regular.otf") format("opentype");
+			font-weight: 400;
+			font-style: normal;
+		}
+
 		.clock {
-			font-family: "Courier New", monospace;
+			font-family: "PillMatrix", monospace;
 			font-weight: 700;
 			font-size: 30px;
 			letter-spacing: 4px;
 			color: #450d73;
 		}
+
 		.photo {
 			display: block;
 			width: 37.5vw;
 			height: auto;
 			margin: 12px auto 16px;
 		}
-		.line { font-size: 19px; line-height: 1.75; }
-		.valid { font-size: 19px; line-height: 1.75; color: #2e7d3a; }
+
+		.line {
+			font-size: 19px;
+			line-height: 1.75;
+		}
+
+		.valid {
+			font-size: 19px;
+			line-height: 1.75;
+			color: #2e7d3a;
+		}
+
 		.code {
 			display: block;
 			width: 62.5vw;
@@ -53,14 +78,15 @@
 		}
 	</style>
 </head>
+
 <body>
 	<div class="topbar"><img src="tester2.png" alt=""></div>
 	<div class="card">
 		<div class="clock" id="clock"></div>
 		<img class="photo" src="photofun.JPG" alt="">
-		<div class="line">First Last</div>
+		<div class="line">Travis Chew</div>
 		<div class="line">Affiliation: STUDENT</div>
-		<div class="line">abc1234</div>
+		<div class="line">tjc9997</div>
 		<div class="valid" id="valid-until"></div>
 		<img class="code" src="fungif.gif" alt="">
 	</div>
@@ -79,4 +105,5 @@
 		setInterval(tick, 1000);
 	</script>
 </body>
+
 </html>
