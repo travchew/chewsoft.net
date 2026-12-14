@@ -14,7 +14,13 @@
 		.topbar {
 			height: 40px;
 			padding-top: env(safe-area-inset-top);
-			background: #450d73;
+			position: relative;
+		}
+		.topbar img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: auto;
 		}
 		.card {
 			width: 88%;
@@ -32,34 +38,40 @@
 			color: #450d73;
 		}
 		.photo {
-			width: 38%;
-			aspect-ratio: 151 / 201;
+			display: block;
+			width: 37.5vw;
+			height: auto;
 			margin: 12px auto 16px;
-			background: #b5b5b5;
 		}
 		.line { font-size: 19px; line-height: 1.75; }
 		.valid { font-size: 19px; line-height: 1.75; color: #2e7d3a; }
 		.code {
-			width: 70%;
-			aspect-ratio: 1;
+			display: block;
+			width: 62.5vw;
+			height: auto;
 			margin: 12px auto 0;
-			background: #98accd;
 		}
 	</style>
 </head>
 <body>
-	<div class="topbar"></div>
+	<div class="topbar"><img src="tester2.png" alt=""></div>
 	<div class="card">
 		<div class="clock" id="clock"></div>
-		<div class="photo"></div>
+		<img class="photo" src="photofun.JPG" alt="">
 		<div class="line">First Last</div>
 		<div class="line">Affiliation: STUDENT</div>
 		<div class="line">abc1234</div>
-		<div class="valid">valid until: 2026-01-01 00:00:00</div>
-		<div class="code"></div>
+		<div class="valid" id="valid-until"></div>
+		<img class="code" src="fungif.gif" alt="">
 	</div>
 	<script>
 		const clock = document.getElementById("clock");
+		const validUntil = document.getElementById("valid-until");
+		const validUntilDate = new Date(Date.now() + 24 * 60 * 60 * 1000);
+		const pad = value => String(value).padStart(2, "0");
+
+		validUntil.textContent = `valid until: ${validUntilDate.getFullYear()}-${pad(validUntilDate.getMonth() + 1)}-${pad(validUntilDate.getDate())} ${pad(validUntilDate.getHours())}:${pad(validUntilDate.getMinutes())}:${pad(validUntilDate.getSeconds())}`;
+
 		function tick() {
 			clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 		}
