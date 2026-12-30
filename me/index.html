@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>travis chew</title>
+	<meta name="description" content="travis chew is an independent gamemaker based in mamdanistan.">
+	<style>
+		@font-face {
+			font-family: "Aura";
+			src: url("../fonts/Aura.otf") format("opentype");
+			font-display: swap;
+		}
+
+		@font-face {
+			font-family: "ArkDes Hershey";
+			src: url("../fonts/hershey-arkdes-40.woff2") format("woff2");
+			font-display: swap;
+		}
+
+		@font-face {
+			font-family: "Lunchtype Expanded";
+			src: url("../fonts/Lunchtype24-Regular-Expanded.woff2") format("woff2");
+			font-display: swap;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		/* --u is one px of the 1920px design */
+		:root {
+			--u: calc(100vw / 1920);
+			--red: #c30010;
+			--bright: #f00;
+		}
+
+		body {
+			display: grid;
+			grid-template-columns: 1240fr 680fr;
+			min-height: 100vh;
+			background: #000;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		header {
+			grid-area: 1 / 1;
+			align-self: start;
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			display: flex;
+			justify-content: space-between;
+			height: calc(82 * var(--u));
+			padding: 0 calc(20 * var(--u));
+			background: var(--red);
+			color: #000;
+			line-height: 1;
+			white-space: nowrap;
+		}
+
+		.logo {
+			display: flex;
+			gap: calc(8 * var(--u));
+			font-family: "Aura", monospace;
+			font-size: calc(41.667 * var(--u));
+		}
+
+		.logo svg {
+			width: calc(43.965 * var(--u));
+			height: calc(43.965 * var(--u));
+			margin-top: calc(18 * var(--u));
+		}
+
+		.logo span {
+			margin-top: calc(24 * var(--u));
+		}
+
+		nav {
+			margin-top: calc(16.5 * var(--u));
+			font-family: "ArkDes Hershey", monospace;
+			font-size: calc(47.917 * var(--u));
+		}
+
+		main {
+			grid-area: 1 / 1;
+			padding-top: calc(82 * var(--u));
+			background: var(--red);
+		}
+
+		aside {
+			grid-area: 1 / 2;
+			padding: calc(38 * var(--u)) calc(40 * var(--u));
+			color: var(--bright);
+			font-family: "Lunchtype Expanded", sans-serif;
+			font-size: calc(45.833 * var(--u));
+			line-height: 1;
+		}
+
+		aside img {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 1;
+			border: calc(2 * var(--u)) solid;
+		}
+
+		aside p {
+			margin: calc(60.3 * var(--u)) 0 0 calc(1 * var(--u));
+		}
+
+		aside ul {
+			margin-left: calc(1 * var(--u));
+			list-style: none;
+		}
+
+		aside li {
+			margin-top: calc(50 * var(--u));
+		}
+
+		aside li::before {
+			content: "• ";
+		}
+
+		aside li a {
+			text-decoration: underline;
+			text-decoration-thickness: calc(2.292 * var(--u));
+			text-decoration-skip-ink: none;
+			text-underline-offset: calc(3.437 * var(--u));
+		}
+
+		a[href]:hover {
+			opacity: 0.6;
+		}
+
+		/* phones: the 680px sidebar becomes the full width */
+		@media (max-width: 700px) {
+			:root {
+				--u: calc(100vw / 680);
+			}
+
+			body {
+				display: block;
+			}
+
+			main {
+				padding-top: 0;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<header>
+		<a class="logo" href="/">
+			<svg viewBox="20 18.015 43.965 43.965" aria-hidden="true">
+				<path fill-rule="evenodd" d="M63.965,18.015L63.965,61.979L20,61.979L20,18.015L63.965,18.015ZM49.303,50.287L56.039,52.571L60.416,39.932L53.506,37.61L57.689,32.231L45.395,23.53L41.341,29.04L36.875,23.325L25.573,31.267L30.008,36.813L23.548,38.627L28.691,51.354L35.079,49.674L35.399,55.998L49.475,56.668L49.303,50.287Z" />
+				<path d="M45.873,47.123L47.221,54.065L37.638,52.82L37.371,46.145L30.819,47.991L26.686,39.289L33.805,38.425L28.284,32.581L35.53,28.169L40.19,34.546L43.35,29.595L51.391,35.419L47.565,39.926L54.875,42.318L52.951,50.354L45.873,47.123Z" />
+			</svg>
+			<span>chewsoft</span>
+		</a>
+		<nav><a>work</a> <a>blog</a> <a>contact</a></nav>
+	</header>
+	<main></main>
+	<aside>
+		<img src="photo.webp" width="1920" height="1914" alt="Portrait of Travis Chew in profile, wearing a brown jacket and red tie">
+		<p>travis chew is an independent gamemaker based in mamdanistan.</p>
+		<ul>
+			<li><a>about me</a></li>
+			<li><a>resume</a></li>
+		</ul>
+	</aside>
+</body>
+
+</html>
