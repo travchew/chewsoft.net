@@ -18,22 +18,13 @@
 			color: #000;
 		}
 
-		.topbar {
-			padding-top: env(safe-area-inset-top);
-		}
-
-		.topbar img {
-			display: block;
-			width: 100%;
-			height: auto;
-		}
-
 		.card {
-			width: 88%;
-			margin: 0 auto 32px;
-			padding: 4px 0 10px;
+			width: min(350px, calc(100vw - 32px));
+			min-height: 631px;
+			margin: 0 auto;
+			padding: 0 0 10px;
 			background: #fff;
-			box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.45);
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 			text-align: center;
 		}
 
@@ -50,54 +41,64 @@
 			font-size: 30px;
 			letter-spacing: 4px;
 			color: #450d73;
+			line-height: 38px;
+			height: 38px;
+		}
+
+		.title {
+			height: 44px;
+			padding-top: 2px;
+			font-family: Helvetica, Arial, sans-serif;
+			font-size: 22px;
+			line-height: 38px;
+			font-weight: 700;
+			color: #450d73;
 		}
 
 		.photo {
 			display: block;
-			width: 37.5vw;
-			height: auto;
-			margin: 12px auto 16px;
+			width: 141px;
+			height: 188px;
+			object-fit: cover;
+			margin: 8px auto 7px;
 		}
 
 		.line {
-			font-size: 19px;
-			line-height: 1.75;
+			font-size: 22px;
+			line-height: 29px;
+			font-weight: 700;
 		}
 
 		.valid {
-			font-size: 19px;
-			line-height: 1.75;
+			height: 43px;
+			padding-top: 7px;
+			font-size: 20px;
+			line-height: 36px;
 			color: #2e7d3a;
 		}
 
 		.code {
 			display: block;
-			width: 62.5vw;
-			height: auto;
-			margin: 12px auto 0;
-		}
-
-		.demo-notice {
-			margin: 48px auto 32px;
-			color: #666;
-			font-size: 14pt;
-			text-align: center;
+			width: 220px;
+			height: 220px;
+			margin: 0 auto;
 		}
 	</style>
 </head>
 
 <body>
-	<div class="topbar"><img src="tester2.png" alt=""></div>
 	<div class="card">
-		<div class="clock" id="clock"></div>
-		<img class="photo" src="photofun.JPG" alt="">
-		<div class="line">Travis Chew</div>
-		<div class="line">Affiliation: STUDENT</div>
-		<div class="line">tjc9997</div>
+		<div class="title">Day Pass</div>
+		<div class="clock" id="clock">11:35:44 AM</div>
+		<img class="photo" src="photofun.JPG" alt="Travis Chew">
+		<div class="details">
+			<div class="line">Travis Chew</div>
+			<div class="line">Affiliation: STUDENT</div>
+			<div class="line">tjc9997</div>
+		</div>
 		<div class="valid" id="valid-until"></div>
 		<img class="code" src="fungif.gif" alt="">
 	</div>
-	<footer class="demo-notice">©2026 Powered by IDENTIGY | Full Site</footer>
 	<script>
 		const clock = document.getElementById("clock");
 		const validUntil = document.getElementById("valid-until");
@@ -107,7 +108,12 @@
 		validUntil.textContent = `valid until: ${validUntilDate.getFullYear()}-${pad(validUntilDate.getMonth() + 1)}-${pad(validUntilDate.getDate())} ${pad(validUntilDate.getHours())}:${pad(validUntilDate.getMinutes())}:${pad(validUntilDate.getSeconds())}`;
 
 		function tick() {
-			clock.textContent = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+			clock.textContent = new Date().toLocaleTimeString("en-US", {
+				hour: "2-digit",
+				minute: "2-digit",
+				second: "2-digit",
+				hour12: true
+			});
 		}
 		tick();
 		setInterval(tick, 1000);
