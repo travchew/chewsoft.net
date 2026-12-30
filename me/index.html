@@ -25,6 +25,12 @@
 			font-display: swap;
 		}
 
+		@font-face {
+			font-family: "Chewsoft Glyphs";
+			src: url("../fonts/ChewsoftGlyphs.woff2") format("woff2");
+			font-display: block;
+		}
+
 		* {
 			box-sizing: border-box;
 			margin: 0;
@@ -145,6 +151,8 @@
 
 		aside li::before {
 			content: "• ";
+			color: #fff;
+			font-family: "Chewsoft Glyphs";
 		}
 
 		aside li a {
