@@ -60,10 +60,14 @@
 			justify-content: space-between;
 			height: calc(82 * var(--u));
 			padding: 0 calc(20 * var(--u));
-			background: var(--red);
 			color: #000;
+			pointer-events: none;
 			line-height: 1;
 			white-space: nowrap;
+		}
+
+		header a {
+			pointer-events: auto;
 		}
 
 		.logo {
@@ -91,12 +95,25 @@
 
 		main {
 			grid-area: 1 / 1;
-			padding-top: calc(82 * var(--u));
+			display: grid;
+			gap: calc(20 * var(--u));
+			padding: calc(82 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
 			background: var(--red);
+		}
+
+		main img {
+			display: block;
+			width: 100%;
+			height: auto;
 		}
 
 		aside {
 			grid-area: 1 / 2;
+			align-self: start;
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			overflow-y: auto;
 			padding: calc(38 * var(--u)) calc(40 * var(--u));
 			color: var(--bright);
 			font-family: "Lunchtype Expanded", sans-serif;
@@ -140,18 +157,20 @@
 			opacity: 0.6;
 		}
 
-		/* phones: the 680px sidebar becomes the full width */
+		/* phones: images first, then the sidebar at full width */
 		@media (max-width: 700px) {
 			:root {
 				--u: calc(100vw / 680);
 			}
 
 			body {
-				display: block;
+				grid-template-columns: 1fr;
 			}
 
-			main {
-				padding-top: 0;
+			aside {
+				grid-area: 2 / 1;
+				position: static;
+				height: auto;
 			}
 		}
 	</style>
@@ -168,7 +187,16 @@
 		</a>
 		<nav><a>work</a> <a>blog</a> <a>contact</a></nav>
 	</header>
-	<main></main>
+	<main>
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+		<img src="placeholder.svg" width="1200" height="800" alt="">
+	</main>
 	<aside>
 		<img src="photo.webp" width="1920" height="1914" alt="Portrait of Travis Chew in profile, wearing a brown jacket and red tie">
 		<p>travis chew is an independent gamemaker based in mamdanistan.</p>
