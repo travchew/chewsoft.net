@@ -77,11 +77,13 @@ function createClip(el) {
 	const at = name => gl.getUniformLocation(program, name);
 	const [low, high, gamma, stars] = el.dataset.tone.split(",").map(Number);
 	gl.viewport(0, 0, canvas.width, canvas.height);
-	gl.uniform2f(at("size"), canvas.width, canvas.height);
+	/* paired clips are half as wide, so their canvas is doubled to stay sharp while the dots stay the same size */
+	const density = el.closest(".pair") ? 2 : 1;
+	gl.uniform2f(at("size"), canvas.width / density, canvas.height / density);
 	gl.uniform4f(at("tone"), low / 255, high / 255, gamma, stars);
 	gl.uniform1fv(at("rank"), rank);
 	const amountAt = at("amount");
-	const clip = { el, video, visible: false, amount: 0 };
+	const clip = { el, video, canvas, visible: false, amount: 0 };
 
 	clip.draw = step => {
 		const change = el.classList.contains("on") ? step / fade : -step / fade;
@@ -111,9 +113,55 @@ const seen = new IntersectionObserver(entries => entries.forEach(entry => {
 }), { rootMargin: "200px" });
 clips.forEach(clip => seen.observe(clip.el));
 
-let last = performance.now();
+const headerLinks = [...document.querySelectorAll("header a")].map(el => ({ el, tone: 1, changed: 0 }));
+const aside = document.querySelector("aside");
+const sampler = new OffscreenCanvas(48, 16).getContext("2d", { willReadFrequently: true });
+
+function overlap(a, b) {
+	const x = Math.max(a.left, b.left), y = Math.max(a.top, b.top);
+	return { x, y, w: Math.max(0, Math.min(a.right, b.right) - x), h: Math.max(0, Math.min(a.bottom, b.bottom) - y) };
+}
+
+/* average brightness of a clip under part of the header, 0 to 1 */
+function brightness(canvas, box, part) {
+	const scale = canvas.width / box.width;
+	sampler.drawImage(canvas, (part.x - box.left) * scale, (part.y - box.top) * scale, part.w * scale, part.h * scale, 0, 0, 48, 16);
+	const { data } = sampler.getImageData(0, 0, 48, 16);
+	let sum = 0;
+	for (let i = 0; i < data.length; i += 4) sum += data[i] * .299 + data[i + 1] * .587 + data[i + 2] * .114;
+	return sum / (48 * 16 * 255);
+}
+
+/* has to run right after the clips draw, while their pixels can still be read */
+function tintHeader(now) {
+	const boxes = clips.filter(c => c.visible).map(c => ({ canvas: c.canvas, box: c.canvas.getBoundingClientRect() }));
+	const panel = aside.getBoundingClientRect();
+	for (const link of headerLinks) {
+		const rect = link.el.getBoundingClientRect(), area = rect.width * rect.height;
+		/* red counts as fairly bright and the black panel as dark */
+		const dark = overlap(rect, panel);
+		let bright = .7 * (1 - dark.w * dark.h / area);
+		for (const { canvas, box } of boxes) {
+			const part = overlap(rect, box);
+			if (part.w < 1 || part.h < 1) continue;
+			bright -= part.w * part.h / area * (.7 - brightness(canvas, box, part));
+		}
+		/* the averaging, the gap between the limits and the pause after a change stop flicker on moving clips */
+		link.tone += (bright - link.tone) * .25;
+		const light = link.el.classList.contains("light");
+		if (now - link.changed < 800 || (light ? link.tone < .62 : link.tone > .46)) continue;
+		link.el.classList.toggle("light");
+		link.changed = now;
+	}
+}
+
+let last = performance.now(), tinted = 0;
 requestAnimationFrame(function frame(now) {
 	clips.forEach(clip => clip.visible && clip.draw(now - last));
+	if (now - tinted > 100) {
+		tintHeader(now);
+		tinted = now;
+	}
 	last = now;
 	requestAnimationFrame(frame);
 });
