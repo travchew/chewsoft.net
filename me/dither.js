@@ -113,7 +113,9 @@ const seen = new IntersectionObserver(entries => entries.forEach(entry => {
 }), { rootMargin: "200px" });
 clips.forEach(clip => seen.observe(clip.el));
 
-const headerLinks = [...document.querySelectorAll("header a")].map(el => ({ el, tone: 1, changed: 0 }));
+const header = document.querySelector("header");
+const headerLinks = [...header.querySelectorAll("a")];
+const tint = { tone: 1, changed: 0 };
 const aside = document.querySelector("aside");
 const sampler = new OffscreenCanvas(48, 16).getContext("2d", { willReadFrequently: true });
 
@@ -132,27 +134,33 @@ function brightness(canvas, box, part) {
 	return sum / (48 * 16 * 255);
 }
 
-/* has to run right after the clips draw, while their pixels can still be read */
-function tintHeader(now) {
+/* average brightness behind the logo and links together. has to run right after the clips draw, while their pixels can still be read */
+function behindHeader() {
 	const boxes = clips.filter(c => c.visible).map(c => ({ canvas: c.canvas, box: c.canvas.getBoundingClientRect() }));
 	const panel = aside.getBoundingClientRect();
+	let sum = 0, total = 0;
 	for (const link of headerLinks) {
-		const rect = link.el.getBoundingClientRect(), area = rect.width * rect.height;
+		const rect = link.getBoundingClientRect(), area = rect.width * rect.height;
 		/* red counts as fairly bright and the black panel as dark */
 		const dark = overlap(rect, panel);
-		let bright = .7 * (1 - dark.w * dark.h / area);
+		sum += .7 * (area - dark.w * dark.h);
+		total += area;
 		for (const { canvas, box } of boxes) {
 			const part = overlap(rect, box);
 			if (part.w < 1 || part.h < 1) continue;
-			bright -= part.w * part.h / area * (.7 - brightness(canvas, box, part));
+			sum -= part.w * part.h * (.7 - brightness(canvas, box, part));
 		}
-		/* the averaging, the gap between the limits and the pause after a change stop flicker on moving clips */
-		link.tone += (bright - link.tone) * .25;
-		const light = link.el.classList.contains("light");
-		if (now - link.changed < 800 || (light ? link.tone < .62 : link.tone > .46)) continue;
-		link.el.classList.toggle("light");
-		link.changed = now;
 	}
+	return sum / total;
+}
+
+/* the averaging, the gap between the limits and the pause after a change stop flicker on moving clips */
+function tintHeader(now) {
+	tint.tone += (behindHeader() - tint.tone) * .25;
+	const light = header.classList.contains("light");
+	if (now - tint.changed < 800 || (light ? tint.tone < .62 : tint.tone > .46)) return;
+	header.classList.toggle("light");
+	tint.changed = now;
 }
 
 let last = performance.now(), tinted = 0;
