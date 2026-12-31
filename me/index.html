@@ -107,11 +107,43 @@
 			background: var(--red);
 		}
 
-		main img {
-			display: block;
+		.clip {
+			position: relative;
 			width: 100%;
-			height: auto;
 			border: calc(2 * var(--u)) solid #000;
+			background: #000;
+			overflow: hidden;
+			transition: border-color 0.35s;
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		.clip:focus {
+			outline: none;
+		}
+
+		.clip video,
+		.clip canvas,
+		.clip::after {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		/* adds to the 2px border so the outline grows without moving the page */
+		.clip::after {
+			content: "";
+			border: calc(6 * var(--u)) solid #fff;
+			opacity: 0;
+			transition: opacity 0.35s;
+		}
+
+		.clip.on {
+			border-color: #fff;
+		}
+
+		.clip.on::after {
+			opacity: 1;
 		}
 
 		aside {
@@ -199,12 +231,30 @@
 		<nav><a href="/me/">work</a> <a href="/">blog</a> <a href="https://www.linkedin.com/in/travischew/">contact</a></nav>
 	</header>
 	<main>
-		<img src="subway-crop.webp" width="1200" height="664" alt="Two white silhouettes fighting in a dithered black and white subway car" loading="lazy">
-		<img src="ufo-soft.webp" width="1200" height="913" alt="Small creature flying a UFO over a city while white figures run below" loading="lazy">
-		<img src="shrimp-soft.webp" width="1200" height="667" alt="Rows of cartoon shrimp between two duck-headed chainsaws, with a note reading shrimp fry rice" loading="lazy">
-		<img src="odds-tight.webp" width="1200" height="1013" alt="Game score screen where items add points, a grid fills up and the odds climb from 17% to 54%" loading="lazy">
-		<img src="stars-gray.webp" width="1200" height="877" alt="Spinning star shapes gathering and scattering on a dithered dark gray background" loading="lazy">
-		<img src="chairs-soft.webp" width="1200" height="900" alt="Top down view following a player in a rolling office chair past desks and an explosion" loading="lazy">
+		<div class="clip" style="aspect-ratio: 800 / 608" data-tone="121,236,.7,0" tabindex="0" role="img" aria-label="Small creature flying a UFO over a city while white figures run below">
+			<video src="ufo.mp4" muted loop playsinline preload="auto"></video>
+			<canvas width="1200" height="912"></canvas>
+		</div>
+		<div class="clip" style="aspect-ratio: 900 / 498" data-tone="0,255,.9,0" tabindex="0" role="img" aria-label="Two white silhouettes fighting in a subway car">
+			<video src="punch.mp4" muted loop playsinline preload="auto"></video>
+			<canvas width="1200" height="664"></canvas>
+		</div>
+		<div class="clip" style="aspect-ratio: 900 / 500" data-tone="13,219,.75,0" tabindex="0" role="img" aria-label="Rows of cartoon shrimp between two duck-headed chainsaws">
+			<video src="shrimp.mp4" muted loop playsinline preload="metadata"></video>
+			<canvas width="1200" height="667"></canvas>
+		</div>
+		<div class="clip" style="aspect-ratio: 1012 / 854" data-tone="0,255,1,0" tabindex="0" role="img" aria-label="Game score screen where items add points and the odds climb">
+			<video src="numbers.mp4" muted loop playsinline preload="metadata"></video>
+			<canvas width="1200" height="1013"></canvas>
+		</div>
+		<div class="clip" style="aspect-ratio: 1000 / 730" data-tone="0,240,1,1" tabindex="0" role="img" aria-label="Spinning star shapes gathering and scattering">
+			<video src="stars.mp4" muted loop playsinline preload="metadata"></video>
+			<canvas width="1200" height="876"></canvas>
+		</div>
+		<div class="clip" style="aspect-ratio: 800 / 600" data-tone="42,251,1.15,0" tabindex="0" role="img" aria-label="Top down view following a player in a rolling office chair">
+			<video src="chair.mp4" muted loop playsinline preload="metadata"></video>
+			<canvas width="1200" height="900"></canvas>
+		</div>
 	</main>
 	<aside>
 		<img src="photo.webp" width="1920" height="1914" alt="Portrait of Travis Chew in profile, wearing a brown jacket and red tie">
@@ -214,6 +264,7 @@
 			<li><a href="Travis_Chew_Resume.pdf">resume</a></li>
 		</ul>
 	</aside>
+	<script src="dither.js"></script>
 </body>
 
 </html>
