@@ -48,6 +48,8 @@
 		/* --u is one px of the 1920px design */
 		:root {
 			--u: calc(100vw / 1920);
+			/* whole pixels, because borders and underlines round fractions differently */
+			--line: max(1px, round(2.292 * var(--u), 1px));
 			--red: #c30010;
 			--bright: #f00;
 		}
@@ -129,7 +131,7 @@
 		.clip {
 			position: relative;
 			width: 100%;
-			border: calc(2 * var(--u)) solid #000;
+			border: var(--line) solid #000;
 			background: #000;
 			overflow: hidden;
 			transition: border-color 0.35s;
@@ -149,7 +151,7 @@
 			height: 100%;
 		}
 
-		/* adds to the 2px border so the outline grows without moving the page */
+		/* adds to the border so the outline grows without moving the page */
 		.clip::after {
 			content: "";
 			box-sizing: border-box;
@@ -186,7 +188,7 @@
 			width: 100%;
 			height: auto;
 			aspect-ratio: 1;
-			border: calc(2 * var(--u)) solid;
+			border: var(--line) solid;
 		}
 
 		aside p {
@@ -211,7 +213,7 @@
 		nav a,
 		aside li a {
 			text-decoration: underline;
-			text-decoration-thickness: calc(2.292 * var(--u));
+			text-decoration-thickness: var(--line);
 			text-decoration-skip-ink: none;
 			text-underline-offset: calc(3.437 * var(--u));
 		}
