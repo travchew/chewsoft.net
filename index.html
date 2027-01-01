@@ -193,6 +193,7 @@
 			height: auto;
 			aspect-ratio: 1;
 			border: var(--line) solid;
+			filter: url("#photo-ink");
 		}
 
 		aside p {
@@ -202,6 +203,11 @@
 		aside ul {
 			margin-left: calc(1 * var(--u));
 			list-style: none;
+		}
+
+		aside p,
+		aside ul {
+			filter: url("#text-ink");
 		}
 
 		aside li {
@@ -294,7 +300,19 @@
 			<li><a href="me/Travis_Chew_Resume.pdf">resume</a></li>
 		</ul>
 	</aside>
+	<!-- blur, then sharpen the edge again, so the ink spreads a little -->
+	<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+		<filter id="text-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+			<feGaussianBlur stdDeviation="1" data-blur="1.26" />
+			<feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.048" /></feComponentTransfer>
+		</filter>
+		<filter id="photo-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+			<feGaussianBlur stdDeviation="1" data-blur="1.02" />
+			<feComponentTransfer><feFuncR type="linear" slope="1.21" /><feFuncA type="linear" slope="2" intercept="-.2" /></feComponentTransfer>
+		</filter>
+	</svg>
 	<script src="me/dither.js?v=4"></script>
+	<script src="me/ink.js"></script>
 </body>
 
 </html>
