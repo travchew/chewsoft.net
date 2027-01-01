@@ -5,7 +5,8 @@ const fragment = `
 	uniform sampler2D video;
 	uniform vec2 size;
 	uniform vec4 tone;
-	uniform float amount, rank[17];
+	uniform float amount, period, cut, rank[17];
+	uniform vec2 screen;
 
 	float gray(vec2 at) {
 		vec3 c = texture2D(video, at).rgb;
@@ -17,12 +18,6 @@ const fragment = `
 		return luma;
 	}
 
-	float hash(vec2 p) {
-		vec3 q = fract(vec3(p.xyx) * .1031);
-		q += dot(q, q.yzx + 33.33);
-		return fract((q.x + q.y) * q.z);
-	}
-
 	/* even out the dot screen so 25% gray gives 25% white */
 	float ranked(float v) {
 		float at = clamp(v, 0., .9999) * 16.;
@@ -30,24 +25,27 @@ const fragment = `
 		return 1.;
 	}
 
-	void main() {
-		vec2 px = uv * size, e = 4. / size;
-		float g = gray(uv);
-		float around = (gray(uv + vec2(e.x, 0.)) + gray(uv - vec2(e.x, 0.)) + gray(uv + vec2(0., e.y)) + gray(uv - vec2(0., e.y))) * .25;
-		g = tone.w > .5 ? g : g + (g - around) * .9;
-		g = pow(clamp((g - tone.x) / (tone.y - tone.x), 0., 1.), tone.z);
-		if (tone.w > .5) g = .125 + .875 * g;
+	float toned(vec2 at) {
+		vec2 e = 4. / size;
+		float g = gray(at);
+		float around = (gray(at + vec2(e.x, 0.)) + gray(at - vec2(e.x, 0.)) + gray(at + vec2(0., e.y)) + gray(at - vec2(0., e.y))) * .25;
+		g += (g - around) * .9;
+		return pow(clamp((g - tone.x) / (tone.y - tone.x), 0., 1.), tone.z);
+	}
 
-		vec2 q = floor(px) * 1.08331 * .70711;
+	void main() {
+		/* extra contrast so only real midtones get dots */
+		float g = clamp((toned(uv) - cut) * 2.8 + .5, 0., 1.);
+		/* dots sit on the screen's own pixels so every pixel is black or white */
+		vec2 q = (floor(uv * screen) + .5) * 6.28319 / period;
 		float dots = ranked((cos(q.x + q.y) + cos(q.x - q.y)) * .25 + .5);
-		float grain = (hash(floor(px)) + hash(floor(px) + 71.) - 1.) * .12;
-		float ink = step(clamp(dots + grain, .03, .97), g);
-		vec3 print = vec3(.55 * ink + .45 * g);
+		vec3 print = vec3(step(clamp(dots, .06, .94), g));
 
 		gl_FragColor = vec4(mix(print, texture2D(video, uv).rgb, amount), 1.);
 	}`;
 const rank = [0, .041, .084, .132, .184, .242, .308, .386, .5, .614, .692, .758, .816, .868, .916, .959, 1];
 const fade = 350;
+const dotSize = 5;
 
 function shader(gl, type, source) {
 	const s = gl.createShader(type);
@@ -76,19 +74,26 @@ function createClip(el) {
 	for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 	const at = name => gl.getUniformLocation(program, name);
 	const [low, high, gamma, stars] = el.dataset.tone.split(",").map(Number);
-	gl.viewport(0, 0, canvas.width, canvas.height);
-	/* paired clips are half as wide, so their canvas is doubled to stay sharp while the dots stay the same size */
 	const density = el.closest(".pair") ? 2 : 1;
 	gl.uniform2f(at("size"), canvas.width / density, canvas.height / density);
 	gl.uniform4f(at("tone"), low / 255, high / 255, gamma, stars);
 	gl.uniform1fv(at("rank"), rank);
-	const amountAt = at("amount");
+	gl.uniform1f(at("cut"), Number(el.dataset.cut));
+	const amountAt = at("amount"), screenAt = at("screen"), periodAt = at("period");
 	const clip = { el, video, canvas, visible: false, amount: 0 };
 
 	clip.draw = step => {
 		const change = el.classList.contains("on") ? step / fade : -step / fade;
 		clip.amount = Math.max(0, Math.min(1, clip.amount + change));
 		if (video.readyState < 2) return;
+		const width = Math.round(canvas.clientWidth * devicePixelRatio), height = Math.round(canvas.clientHeight * devicePixelRatio);
+		if (canvas.width !== width || canvas.height !== height) {
+			canvas.width = width;
+			canvas.height = height;
+			gl.viewport(0, 0, width, height);
+		}
+		gl.uniform2f(screenAt, width, height);
+		gl.uniform1f(periodAt, Math.max(4, Math.round(dotSize * devicePixelRatio / 2) * 2));
 		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
 		gl.uniform1f(amountAt, clip.amount);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
