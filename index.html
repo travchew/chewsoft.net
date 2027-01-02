@@ -78,7 +78,6 @@
 			padding: 0 calc(20 * var(--u));
 			color: #000;
 			transition: color 0.35s;
-			filter: url("#text-ink");
 			pointer-events: none;
 			line-height: 1;
 			white-space: nowrap;
@@ -111,6 +110,7 @@
 		}
 
 		nav {
+			filter: url("#text-ink");
 			margin-top: calc(16.5 * var(--u));
 			font-family: "ArkDes Hershey", monospace;
 			font-size: calc(47.917 * var(--u));
@@ -126,6 +126,11 @@
 			background: url("me/cardboard.webp") 0 0 / 600px;
 			mix-blend-mode: screen;
 			opacity: 0.05;
+		}
+
+		/* stronger here, the grain is too faint to see on red otherwise */
+		main::before {
+			opacity: 0.5;
 		}
 
 		main {
