@@ -324,16 +324,16 @@
 	<!-- blur, then sharpen the edge again, so the ink spreads a little -->
 	<svg width="0" height="0" style="position: absolute" aria-hidden="true">
 		<filter id="text-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-			<feGaussianBlur stdDeviation="1" data-blur="1.02" />
+			<feGaussianBlur stdDeviation="1" />
 			<feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.286" /></feComponentTransfer>
 		</filter>
 		<filter id="photo-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-			<feGaussianBlur stdDeviation="1" data-blur="1.02" />
+			<feGaussianBlur stdDeviation="1" />
 			<feComponentTransfer><feFuncR type="linear" slope="1.21" /><feFuncA type="linear" slope="2" intercept="-.2" /></feComponentTransfer>
 		</filter>
 	</svg>
 	<script src="me/dither.js?v=4"></script>
-	<script src="me/ink.js"></script>
+	<script src="me/ink.js?v=2"></script>
 </body>
 
 </html>
