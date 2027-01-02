@@ -78,6 +78,7 @@
 			padding: 0 calc(20 * var(--u));
 			color: #000;
 			transition: color 0.35s;
+			filter: url("#text-ink");
 			pointer-events: none;
 			line-height: 1;
 			white-space: nowrap;
@@ -115,8 +116,22 @@
 			font-size: calc(47.917 * var(--u));
 		}
 
+		/* sits on the red and black backgrounds, under everything else */
+		main::before,
+		aside::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: url("me/cardboard.webp") 0 0 / 600px;
+			mix-blend-mode: screen;
+			opacity: 0.05;
+		}
+
 		main {
 			grid-area: 1 / 1;
+			position: relative;
+			isolation: isolate;
 			display: grid;
 			gap: calc(20 * var(--u));
 			padding: calc(82 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
@@ -179,7 +194,8 @@
 			top: 0;
 			height: 100vh;
 			overflow-y: auto;
-			background: #000 url("me/paper.webp") center / cover;
+			isolation: isolate;
+			background: #000;
 			padding: calc(38 * var(--u)) calc(40 * var(--u));
 			color: var(--bright);
 			font-family: "Lunchtype 25", sans-serif;
@@ -244,7 +260,7 @@
 
 			aside {
 				grid-area: 2 / 1;
-				position: static;
+				position: relative;
 				height: auto;
 			}
 		}
@@ -303,8 +319,8 @@
 	<!-- blur, then sharpen the edge again, so the ink spreads a little -->
 	<svg width="0" height="0" style="position: absolute" aria-hidden="true">
 		<filter id="text-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-			<feGaussianBlur stdDeviation="1" data-blur="1.26" />
-			<feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.048" /></feComponentTransfer>
+			<feGaussianBlur stdDeviation="1" data-blur="1.02" />
+			<feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.286" /></feComponentTransfer>
 		</filter>
 		<filter id="photo-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
 			<feGaussianBlur stdDeviation="1" data-blur="1.02" />
