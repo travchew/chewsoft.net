@@ -136,6 +136,13 @@
 			opacity: 0.5;
 		}
 
+		/* hard light adds the grain without changing the black */
+		aside::before {
+			background-image: url("me/grain.webp");
+			mix-blend-mode: hard-light;
+			opacity: 0.2;
+		}
+
 		main {
 			grid-area: 1 / 1;
 			position: relative;
