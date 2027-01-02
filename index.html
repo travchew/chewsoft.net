@@ -48,6 +48,9 @@
 		/* --u is one px of the 1920px design */
 		:root {
 			--u: calc(100vw / 1920);
+			/* the header keeps its size from a 1512px window, a macbook in fullscreen */
+			--h: calc(1512px / 1920);
+			--header: calc(82 * var(--h));
 			/* whole pixels, because borders and underlines round fractions differently */
 			--line: max(1px, round(2.292 * var(--u), 1px));
 			--red: #c30010;
@@ -74,7 +77,7 @@
 			z-index: 1;
 			display: flex;
 			justify-content: space-between;
-			height: calc(82 * var(--u));
+			height: var(--header);
 			padding: 0 calc(20 * var(--u));
 			color: #000;
 			transition: color 0.35s;
@@ -93,27 +96,27 @@
 
 		.logo {
 			display: flex;
-			gap: calc(8 * var(--u));
+			gap: calc(8 * var(--h));
 			font-family: "Aura", monospace;
-			font-size: calc(41.667 * var(--u));
+			font-size: calc(41.667 * var(--h));
 		}
 
 		.logo svg {
 			fill: currentColor;
-			width: calc(43.965 * var(--u));
-			height: calc(43.965 * var(--u));
-			margin-top: calc(18 * var(--u));
+			width: calc(43.965 * var(--h));
+			height: calc(43.965 * var(--h));
+			margin-top: calc(18 * var(--h));
 		}
 
 		.logo span {
-			margin-top: calc(24 * var(--u));
+			margin-top: calc(24 * var(--h));
 		}
 
 		nav {
-			filter: url("#text-ink");
-			margin-top: calc(16.5 * var(--u));
+			filter: url("#nav-ink");
+			margin-top: calc(16.5 * var(--h));
 			font-family: "ArkDes Hershey", monospace;
-			font-size: calc(47.917 * var(--u));
+			font-size: calc(47.917 * var(--h));
 		}
 
 		/* sits on the red and black backgrounds, under everything else */
@@ -139,7 +142,7 @@
 			isolation: isolate;
 			display: grid;
 			gap: calc(20 * var(--u));
-			padding: calc(82 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
+			padding: var(--header) calc(20 * var(--u)) calc(20 * var(--u));
 			background: var(--red);
 		}
 
@@ -269,6 +272,23 @@
 				height: auto;
 			}
 		}
+
+		/* too narrow for one row at full size */
+		@media (max-width: 480px) {
+			:root {
+				--header: calc(134 * var(--h));
+			}
+
+			header {
+				flex-direction: column;
+				justify-content: start;
+				align-items: start;
+			}
+
+			nav {
+				margin-top: calc(4 * var(--h));
+			}
+		}
 	</style>
 </head>
 
@@ -327,13 +347,17 @@
 			<feGaussianBlur stdDeviation="1" />
 			<feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.286" /></feComponentTransfer>
 		</filter>
+		<filter id="nav-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+			<feGaussianBlur stdDeviation="1" />
+			<feComponentTransfer><feFuncA type="linear" slope="7" intercept="-2.286" /></feComponentTransfer>
+		</filter>
 		<filter id="photo-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
 			<feGaussianBlur stdDeviation="1" />
 			<feComponentTransfer><feFuncR type="linear" slope="1.21" /><feFuncA type="linear" slope="2" intercept="-.2" /></feComponentTransfer>
 		</filter>
 	</svg>
 	<script src="me/dither.js?v=4"></script>
-	<script src="me/ink.js?v=2"></script>
+	<script src="me/ink.js?v=3"></script>
 </body>
 
 </html>
